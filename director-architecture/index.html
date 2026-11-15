@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Somsubhra Mondal, Director, Data Architecture</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* layout: left-aligned single column, 1040px; projects as two-column ledger rows; pipeline strip as signature */
+  --bg:#F3F5F8; --surface:#FFFFFF; --ink:#10202E; --muted:#566777; --line:#D3DBE3;
+  --accent:#1B49C8; --accent-soft:#E4EBFB; --signal:#9A5B00; --signal-soft:#FBEFD6;
+  --display:'Bricolage Grotesque','Segoe UI',system-ui,sans-serif;
+  --body:'IBM Plex Sans','Segoe UI',system-ui,sans-serif;
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0B131B; --surface:#121D28; --ink:#E7EDF3; --muted:#94A5B5; --line:#253545;
+    --accent:#8AAEFF; --accent-soft:#18284A; --signal:#F2BC4B; --signal-soft:#33280F; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0B131B; --surface:#121D28; --ink:#E7EDF3; --muted:#94A5B5; --line:#253545;
+  --accent:#8AAEFF; --accent-soft:#18284A; --signal:#F2BC4B; --signal-soft:#33280F; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.6}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+a{color:var(--accent)}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;letter-spacing:-0.01em}
+.label{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+header{padding:56px 0 40px;border-bottom:1px solid var(--line)}
+.top{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline}
+.name{font-family:var(--display);font-weight:700;font-size:20px}
+h1{font-size:clamp(34px,5.4vw,58px);line-height:1.05;font-weight:700;margin-top:36px;max-width:17ch}
+h1 span{color:var(--accent)}
+.pitch{font-size:clamp(19px,2.2vw,23px);line-height:1.4;max-width:34em;margin:20px 0 0}
+.intro{color:var(--muted);max-width:62ch;margin:16px 0 0}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.btn{display:inline-block;padding:11px 18px;border-radius:6px;font-weight:600;text-decoration:none;font-size:15.5px}
+.btn.primary{background:var(--accent);color:var(--bg)}
+.btn.ghost{border:1px solid var(--line);color:var(--ink)}
+section{padding:48px 0;border-bottom:1px solid var(--line)}
+section>.label{display:block;margin-bottom:20px}
+h2{font-size:28px;margin-bottom:24px}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:8px;background:var(--surface);overflow:hidden}
+.metric{padding:22px 20px;border-left:1px solid var(--line)}
+.metric:first-child{border-left:0}
+.metric b{display:block;font-family:var(--display);font-size:34px;line-height:1.1;font-variant-numeric:tabular-nums}
+.metric span{display:block;color:var(--muted);font-size:14.5px;line-height:1.4;margin-top:8px}
+.proj{display:grid;grid-template-columns:5fr 7fr;gap:32px;padding:28px 0;border-top:1px solid var(--line)}
+.proj:first-of-type{border-top:0;padding-top:0}
+.proj h3{font-size:22px;line-height:1.2;margin:10px 0 14px}
+.pill{display:inline-block;font-family:var(--mono);font-size:12px;padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent)}
+.pill.build,.pill.early{background:var(--signal-soft);color:var(--signal)}
+.tags{display:flex;flex-wrap:wrap;gap:6px;padding:0;margin:0;list-style:none}
+.tags li{font-family:var(--mono);font-size:12.5px;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:2px 7px}
+dl{margin:0;display:grid;gap:14px}
+dt{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+dd{margin:2px 0 0;max-width:60ch}
+dd.out{font-weight:600}
+.pipe{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.node{flex:1 1 120px;background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:12px 12px 14px;position:relative}
+.node b{display:block;font-family:var(--mono);font-size:13.5px}
+.node span{display:block;color:var(--muted);font-size:13px;line-height:1.35;margin-top:4px}
+.node.hot{border-color:var(--accent);background:var(--accent-soft)}
+.pipecap{color:var(--muted);font-size:14.5px;margin:14px 0 0;max-width:70ch}
+.two{display:grid;grid-template-columns:7fr 5fr;gap:48px}
+.str{display:grid;gap:16px;margin:0;padding:0;list-style:none}
+.str b{display:block}
+.str span{color:var(--muted);font-size:15.5px}
+.prin{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.prin li{font-family:var(--display);font-size:20px;line-height:1.3;padding-left:16px;border-left:3px solid var(--accent)}
+.job{display:grid;grid-template-columns:170px 1fr;gap:24px;padding:18px 0;border-top:1px solid var(--line)}
+.job:first-of-type{border-top:0;padding-top:0}
+.job .when{font-family:var(--mono);font-size:13.5px;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:3px}
+.job b{font-size:18px}
+.job p{margin:4px 0 0;color:var(--muted);max-width:62ch;font-size:15.5px}
+footer{padding:48px 0 72px}
+footer h2{font-size:clamp(26px,3.6vw,38px);max-width:20ch}
+
+
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{font-family:var(--mono);font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--accent)}
+.stack{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:18px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
+.stack dd{font-size:14.5px;line-height:1.45;color:var(--muted);max-width:none}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.board table{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden;display:table}
+.board caption{text-align:left;font-family:var(--display);font-weight:700;font-size:20px;padding:0 0 10px}
+.board th,.board td{padding:12px 14px;border-top:1px solid var(--line);vertical-align:baseline;text-align:left;font-size:14.5px}
+.board tr:first-of-type th,.board tr:first-of-type td{border-top:0}
+.board th{font-weight:600;width:34%}
+.board td:nth-child(2){font-family:var(--display);font-weight:700;font-size:20px;white-space:nowrap;color:var(--accent);font-variant-numeric:tabular-nums}
+.board td:nth-child(3){color:var(--muted)}
+@media (max-width:760px){.stack,.board{grid-template-columns:1fr}}
+.ask{margin:20px 0 0;padding:0;list-style:none;counter-reset:q;display:grid;gap:14px}
+.ask li{counter-increment:q;display:grid;grid-template-columns:34px 1fr;font-size:17px;line-height:1.45}
+.ask li::before{content:counter(q,decimal-leading-zero);font-family:var(--mono);font-size:13px;color:var(--accent);padding-top:3px}
+.notes{margin:20px 0 0;padding:0;list-style:none;display:grid;gap:0}
+.notes li{padding:9px 0;border-top:1px solid var(--line);font-size:15.5px}
+.notes li:first-child{border-top:0;padding-top:0}
+.board table{border-style:hidden;box-shadow:0 0 0 1px var(--line)}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin:32px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
+.facts dd{font-size:15px;line-height:1.4;font-weight:600;max-width:none}
+.xgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.xcard{background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:6px;padding:20px}
+.xcard h3{font-size:19px;line-height:1.25;margin-bottom:8px}
+.xcard p{margin:0;color:var(--muted);font-size:15.5px}
+.metric b{white-space:nowrap}
+@media (max-width:760px){.facts{grid-template-columns:repeat(2,1fr)}.xgrid{grid-template-columns:1fr}.metric b{font-size:28px}}
+@media (max-width:760px){
+  .metrics{grid-template-columns:repeat(2,1fr)}
+  .metric:nth-child(3){border-left:0}
+  .metric:nth-child(n+3){border-top:1px solid var(--line)}
+  .proj,.two{grid-template-columns:1fr;gap:16px}
+  .two{gap:36px}
+  .job{grid-template-columns:1fr;gap:4px}
+  header{padding-top:36px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <div class="name">Somsubhra Mondal</div>
+      <nav aria-label="Sections"><a href="#work">Work</a><a href="#leadership">Leadership</a><a href="#platform">Platform</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+    </div>
+    <h1>Director, <span>Data Architecture</span></h1>
+    <p class="pitch">I lead architecture for a 5 PB data and AI platform, and the architects who build it.</p>
+    <p class="intro">At Electronic Arts I set architecture direction across Snowflake, AWS and GCP for 25+ game titles. I run the architecture forums and design reviews where cross-team decisions get made, and I agree the roadmap with product, marketing, finance, data science, security and privacy leaders.</p>
+    <dl class="facts">
+      <div><dt>Based</dt><dd>Ontario, Canada. Canadian citizen</dd></div>
+      <div><dt>Now</dt><dd>Technical Director, Electronic Arts</dd></div>
+      <div><dt>Scope</dt><dd>Lead 10 architects and data engineers, 4 direct reports</dd></div>
+      <div><dt>Open to</dt><dd>Director or Senior Director roles</dd></div>
+    </dl>
+    <dl class="stack"><div><dt>Leadership</dt><dd>Hiring, performance and promotion, manager development, annual and quarterly planning</dd></div><div><dt>Business</dt><dd>Portfolio and budget ownership, FinOps, vendor evaluation, executive roadmaps</dd></div><div><dt>Technical</dt><dd>Snowflake, Apache Iceberg, dbt, AWS and GCP, semantic layers, AI-ready data</dd></div></dl>
+    <div class="cta">
+      <a class="btn primary" href="https://www.linkedin.com/in/som-subhra-m-26691316/">Connect on LinkedIn</a>
+      <a class="btn ghost" href="#work">See selected work</a>
+      <a class="btn ghost" href="https://github.com/somsubhra-mondal">GitHub</a>
+    </div>
+  </div>
+</header>
+<main>
+<section><div class="wrap">
+  <span class="label">In numbers</span>
+  <div class="metrics"><div class="metric"><b>25+</b><span>game titles on one platform, about 5 PB of data</span></div><div class="metric"><b>$800K</b><span>saved on Snowflake every year, a 30% cut that has held</span></div><div class="metric"><b>4 → 1</b><span>sprints to onboard a new game title</span></div><div class="metric"><b>10</b><span>architects and data engineers on my team, 4 direct reports</span></div></div>
+</div></section>
+
+
+<section id="leadership"><div class="wrap">
+  <span class="label">Leadership and FinOps scorecard</span>
+  <div class="board">
+    <table>
+      <caption>People</caption>
+      <tr><th scope="row">Team led</th><td>10</td><td>architects and data engineers</td></tr>
+      <tr><th scope="row">Direct reports</th><td>4</td><td>with 4 hires made</td></tr>
+      <tr><th scope="row">New managers developed</th><td>1</td><td>engineer moved into management</td></tr>
+      <tr><th scope="row">Partner functions</th><td>6</td><td>product, marketing, finance, data science, security, privacy</td></tr>
+      <tr><th scope="row">Title teams influenced</th><td>25+</td><td>through architecture forums and design reviews</td></tr>
+    </table>
+    <table>
+      <caption>FinOps</caption>
+      <tr><th scope="row">Portfolio owned</th><td>$1M–$2M</td><td>vendors, capacity, reliability, technical debt</td></tr>
+      <tr><th scope="row">Snowflake spend</th><td>−$800K</td><td>a year, 30% lower, sustained year over year</td></tr>
+      <tr><th scope="row">Query and compute cost</th><td>−40–50%</td><td>after the Apache Iceberg migration</td></tr>
+      <tr><th scope="row">Storage</th><td>3 yrs</td><td>then S3 lifecycle moves data to Standard-IA and Glacier</td></tr>
+      <tr><th scope="row">Reliability</th><td>−40%</td><td>availability-impacting incidents after tighter delivery controls</td></tr>
+      <tr><th scope="row">Engineering time</th><td>100+ hrs</td><td>returned each quarter by the GenAI support workflow</td></tr>
+    </table>
+  </div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <span class="label">Selected work</span>
+  
+    <article class="proj">
+      <div>
+        <span class="pill shipped">Delivered</span>
+        <h3>Building the team and its operating rhythm</h3>
+        <ul class="tags"><li>Hiring</li><li>Design reviews</li><li>Roadmap</li><li>25+ title teams</li></ul>
+      </div>
+      <dl>
+        <div><dt>Problem</dt><dd>A growing platform needed clear ownership, standards and a way to agree priorities with six partner functions.</dd></div>
+        <div><dt>My part</dt><dd>Run architecture forums and design reviews across 25+ title teams. Hired four people and grew architects and leads from within.</dd></div>
+        <div><dt>Outcome</dt><dd class="out">Team of 10 with 4 direct reports and 4 hires. Promoted team members and moved one engineer into management.</dd></div>
+      </dl>
+    </article>
+    <article class="proj">
+      <div>
+        <span class="pill shipped">Delivered</span>
+        <h3>Apache Iceberg migration</h3>
+        <ul class="tags"><li>Apache Iceberg</li><li>S3</li><li>Snowflake</li><li>Cross-engine access</li></ul>
+      </div>
+      <dl>
+        <div><dt>Problem</dt><dd>Legacy external tables were slow, costly to query, and readable by one engine only.</dd></div>
+        <div><dt>My part</dt><dd>Chose the direction, made the case to leadership, and set the migration patterns the team executed.</dd></div>
+        <div><dt>Outcome</dt><dd class="out">40–50% lower query time and compute cost across 100+ migrated data objects.</dd></div>
+      </dl>
+    </article>
+    <article class="proj">
+      <div>
+        <span class="pill shipped">Delivered</span>
+        <h3>Metadata-driven ingestion framework</h3>
+        <ul class="tags"><li>Configuration over code</li><li>Validation</li><li>Observability</li><li>Deployment controls</li></ul>
+      </div>
+      <dl>
+        <div><dt>Problem</dt><dd>Every new game title needed its own hand-built pipelines. Onboarding took four sprints and each build behaved a little differently.</dd></div>
+        <div><dt>My part</dt><dd>Turned title onboarding from a project into a platform standard.</dd></div>
+        <div><dt>Outcome</dt><dd class="out">Onboarding cut from 4 sprints to 1 (8 weeks to 2).</dd></div>
+      </dl>
+    </article>
+    <article class="proj">
+      <div>
+        <span class="pill shipped">Delivered</span>
+        <h3>Reporting product, semantic layer and conversational analytics</h3>
+        <ul class="tags"><li>dbt</li><li>Semantic models</li><li>MCP</li><li>Caching</li><li>Certified metrics</li></ul>
+      </div>
+      <dl>
+        <div><dt>Problem</dt><dd>25+ titles each defined their own metrics, and analysts answered the same questions by hand.</dd></div>
+        <div><dt>My part</dt><dd>Set one metric standard for 25+ titles and made it the foundation for conversational analytics.</dd></div>
+        <div><dt>Outcome</dt><dd class="out">30+ data products, 30+ standard metrics per title, and 200+ plain-language questions a day from 80+ analysts.</dd></div>
+      </dl>
+    </article>
+    <article class="proj">
+      <div>
+        <span class="pill build">In build</span>
+        <h3>Unified data observability platform</h3>
+        <ul class="tags"><li>DQ rules</li><li>Lineage</li><li>Cost</li><li>Infrastructure</li></ul>
+      </div>
+      <dl>
+        <div><dt>Problem</dt><dd>Quality checks, lineage, cost and infrastructure health sit in separate tools. Answering why a number changed means asking several teams.</dd></div>
+        <div><dt>My part</dt><dd>Own the one-year roadmap and the case to VP leadership.</dd></div>
+        <div><dt>Outcome</dt><dd class="out">In build. One-year roadmap prepared for VP review.</dd></div>
+      </dl>
+    </article>
+    <article class="proj">
+      <div>
+        <span class="pill shipped">Delivered</span>
+        <h3>Build-versus-buy evaluations</h3>
+        <ul class="tags"><li>Monte Carlo</li><li>Alation</li><li>n8n</li><li>MVPs</li><li>Vendor strategy</li></ul>
+      </div>
+      <dl>
+        <div><dt>Problem</dt><dd>Observability, cataloging and workflow automation each had a vendor pitch and an internal opinion. Nobody had evidence.</dd></div>
+        <div><dt>My part</dt><dd>Set the evaluation criteria, led the MVPs and took the recommendation to leadership.</dd></div>
+        <div><dt>Outcome</dt><dd class="out">Three working MVPs (Monte Carlo, Alation, n8n) that gave leadership a decision based on our own data.</dd></div>
+      </dl>
+    </article>
+</div></section>
+
+<section id="platform"><div class="wrap">
+  <span class="label">The platform, end to end</span>
+  <div class="pipe"><div class="node"><b>Telemetry</b><span>25+ game titles</span></div><div class="node hot"><b>Ingestion framework</b><span>Each title is configuration</span></div><div class="node"><b>Iceberg · BigQuery</b><span>Open tables on AWS and GCP</span></div><div class="node"><b>Snowflake</b><span>Serving layer, about 5 PB overall</span></div><div class="node"><b>dbt</b><span>Models, tests, standards</span></div><div class="node hot"><b>Semantic models</b><span>30+ certified metrics per title</span></div><div class="node"><b>BI · MCP · Features</b><span>Dashboards, plain-language questions, ML</span></div></div>
+  <p class="pipecap">Game telemetry enters through one configurable framework, lands as open tables, and is modeled in dbt into certified metrics. The two highlighted stages are the ones I designed from scratch.</p>
+</div></section>
+
+<section><div class="wrap">
+  <span class="label">My first 90 days</span>
+  <div class="xgrid"><div class="xcard"><h3>Days 1 to 30: read the platform</h3><p>Map the systems, the spend and the decisions nobody has written down. Meet every partner leader.</p></div><div class="xcard"><h3>Days 31 to 60: pick three bets</h3><p>Choose the few architecture moves with a number attached, the way Iceberg and ingestion were chosen at EA.</p></div><div class="xcard"><h3>Days 61 to 90: publish and start</h3><p>A written target state, an agreed roadmap, and one bet already in delivery.</p></div></div>
+</div></section>
+
+<section><div class="wrap two">
+  <div>
+    <span class="label">What I bring</span>
+    <ul class="str" style="margin-top:20px"><li><b>Architecture roadmap</b><span>A direction that product, finance and engineering leaders sign up to.</span></li><li><b>Standards across teams</b><span>Reference architectures and dbt standards used by 25+ title teams.</span></li><li><b>Leading senior technical people</b><span>Hiring, promotion and a move from engineer to manager on my team.</span></li><li><b>Build versus buy</b><span>Ran MVPs of Monte Carlo, Alation and n8n to decide with evidence.</span></li><li><b>Platform economics</b><span>$800K a year off Snowflake spend, sustained.</span></li></ul>
+  </div>
+  <div>
+    <span class="label">How I work</span>
+    <ul class="prin" style="margin-top:20px"><li>Fewer standards, actually followed.</li><li>Architecture is a budget decision too.</li><li>Grow the next architect before you need one.</li></ul>
+  </div>
+</div></section>
+
+<section><div class="wrap two">
+  <div>
+    <span class="label">Ask me about</span>
+    <ol class="ask"><li>How I took $800K a year out of Snowflake spend and kept it out</li><li>Moving a strong engineer into a management role, and what I changed around them</li><li>Planning one roadmap with six partner functions that all want to be first</li><li>Choosing build or buy with three working MVPs instead of three slide decks</li><li>Getting 80+ analysts to trust answers from an AI interface</li></ol>
+  </div>
+  <div>
+    <span class="label">Architecture notes I have drawn up</span>
+    <ul class="notes"><li>One layer for metrics and ML features</li><li>Offline to online feature serving</li><li>Kafka to Snowflake in near real time</li><li>A data observability stack: quality, lineage, cost, infrastructure</li><li>Predicting Snowflake cost before the bill arrives</li><li>Dynamic tables versus data metric functions</li><li>Blue-green releases for data and AI</li><li>A value ledger for data and AI investments</li></ul>
+    <p class="pipecap">One-page explainers on patterns I work with. Ask and I will send any of them.</p>
+  </div>
+</div></section>
+
+<section id="experience"><div class="wrap">
+  <span class="label">Experience</span>
+  <div class="job">
+    <div class="when">2021 – present</div>
+    <div><b>Electronic Arts</b> · Technical Director
+      <p>Joined as Senior Architect in August 2021 and promoted to Technical Director. Lead 10 architects and data engineers, 4 direct reports. Scope expanded in October 2026 to AI enablement for game teams, game analytics and ML.</p></div>
+  </div>
+  <div class="job">
+    <div class="when">2006 – 2021</div>
+    <div><b>Cognizant</b> · Senior Manager, Data Architecture
+      <p>Architect and engineering roles from 2006, Manager from 2016, Senior Manager in 2021. Cloud data platforms for 40+ Fortune 500 client programs in the US and globally.</p></div>
+  </div>
+  <div class="job">
+    <div class="when">Education</div>
+    <div><b>West Bengal University of Technology</b> · B.Tech
+  </div>
+</div></section>
+</main>
+<footer id="contact"><div class="wrap">
+  <span class="label">Contact</span>
+  <h2 style="margin:16px 0 24px">Hiring for a Director, Data Architecture role? Let's talk.</h2>
+  <div class="cta" style="margin-top:0"><a class="btn primary" href="https://www.linkedin.com/in/som-subhra-m-26691316/">Message me on LinkedIn</a>
+  <a class="btn ghost" href="mailto:somsubhra.mondal@gmail.com">Email me</a></div>
+  <p class="intro" style="font-size:14.5px">somsubhra.mondal@gmail.com · linkedin.com/in/som-subhra-m-26691316 · github.com/somsubhra-mondal</p>
+</div></footer>
+</body>
+</html>
