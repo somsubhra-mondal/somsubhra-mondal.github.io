@@ -324,6 +324,12 @@ h2.label{margin:0 0 18px;font-weight:400;letter-spacing:.08em}
 .icstack div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:18px 20px}
 .icstack dd{margin:6px 0 0;font-size:15.5px;max-width:none}
 @media (max-width:760px){.icstack{grid-template-columns:1fr}}
+.slab.top b{font-size:19px}
+.metrics.cog{margin:0 0 22px}
+.metrics.cog b{font-size:28px}
+.story .pts{margin:10px 0 0;padding-left:18px;max-width:66ch;font-size:16px}
+.story .pts li{margin-bottom:3px}
+@media (max-width:760px){.slab.top b{font-size:16px}}
 </style>
 </head>
 <body>
@@ -350,9 +356,9 @@ h2.label{margin:0 0 18px;font-weight:400;letter-spacing:.08em}
         <div class="slab" style="--i:1" data-l="1"><b>Open tables</b></div>
         <div class="slab" style="--i:2" data-l="2"><b>dbt models</b></div>
         <div class="slab core" style="--i:3" data-l="3"><b>Semantic models</b></div>
-        <div class="slab top" style="--i:4" data-l="4"><b>AI answers</b><span>grounded · counted</span></div>
+        <div class="slab top" style="--i:4" data-l="4"><b>Analytics and AI</b><span>near real time · grounded</span></div>
       </div></div>
-      <p class="stagecap">AI is the top layer. I build the four underneath. <b>Click a layer.</b></p>
+      <p class="stagecap">Analytics and AI sit on top. I build the four layers underneath. <b>Click a layer.</b></p>
     </div>
     </div>
     <div class="metrics"><div class="metric"><b>40+</b><span>Fortune 500 client programs at Cognizant</span></div><div class="metric"><b>$800K → $2M</b><span>account revenue I helped grow over three years</span></div><div class="metric"><b>$800K</b><span>saved on Snowflake every year, a 30% cut that has held</span></div><div class="metric"><b>25%</b><span>faster governed delivery from reusable playbooks</span></div></div>
@@ -437,12 +443,12 @@ h2.label{margin:0 0 18px;font-weight:400;letter-spacing:.08em}
 <section id="platform"><div class="wrap">
   <h2 class="label">The platform, layer by layer</h2>
   <div class="xp">
-    <div class="xptabs" role="tablist" aria-label="Platform layers, top to bottom" aria-orientation="vertical"><button role="tab" data-l="4" aria-controls="lay-4" aria-selected="true"><i>L5</i><b>AI answers</b><span></span></button><button role="tab" data-l="3" aria-controls="lay-3" aria-selected="false"><i>L4</i><b>Semantic models</b><em>my design</em></button><button role="tab" data-l="2" aria-controls="lay-2" aria-selected="false"><i>L3</i><b>dbt models</b><span></span></button><button role="tab" data-l="1" aria-controls="lay-1" aria-selected="false"><i>L2</i><b>Open tables</b><span></span></button><button role="tab" data-l="0" aria-controls="lay-0" aria-selected="false"><i>L1</i><b>Telemetry</b><em>my design</em></button></div>
+    <div class="xptabs" role="tablist" aria-label="Platform layers, top to bottom" aria-orientation="vertical"><button role="tab" data-l="4" aria-controls="lay-4" aria-selected="true"><i>L5</i><b>Analytics and AI</b><span></span></button><button role="tab" data-l="3" aria-controls="lay-3" aria-selected="false"><i>L4</i><b>Semantic models</b><em>my design</em></button><button role="tab" data-l="2" aria-controls="lay-2" aria-selected="false"><i>L3</i><b>dbt models</b><span></span></button><button role="tab" data-l="1" aria-controls="lay-1" aria-selected="false"><i>L2</i><b>Open tables</b><span></span></button><button role="tab" data-l="0" aria-controls="lay-0" aria-selected="false"><i>L1</i><b>Telemetry</b><em>my design</em></button></div>
     <div>
       <article class="lay on" id="lay-4" role="tabpanel">
-        <h3>AI answers</h3>
-        <div class="lvl hi"><span class="label">In one line</span><p>80+ analysts ask 200+ questions a day in plain language, and support tickets fell 40%.</p></div>
-        <div class="lvl"><span class="label">Under the hood</span><div><p>Every answer resolves to a certified metric through the MCP tool layer, never to raw tables. The support workflow runs on governed data access and hands off to a person when the AI should stop.</p><ul class="tags" style="margin-top:12px"><li>MCP</li><li>Governed data access</li><li>Human hand-off</li></ul></div></div>
+        <h3>Analytics and AI</h3>
+        <div class="lvl hi"><span class="label">In one line</span><p>Dashboards, near-real-time analytics and plain-language AI answers. 80+ analysts ask 200+ questions a day, and support tickets fell 40%.</p></div>
+        <div class="lvl"><span class="label">Under the hood</span><div><p>Dashboards and near-real-time analytics read the same certified metrics as the AI. Every AI answer resolves to a certified metric through the MCP tool layer, never to raw tables. The support workflow runs on governed data access and hands off to a person when the AI should stop.</p><ul class="tags" style="margin-top:12px"><li>Dashboards</li><li>Near-real-time analytics</li><li>MCP</li><li>Governed data access</li><li>Human hand-off</li></ul></div></div>
       </article>
       <article class="lay" id="lay-3" role="tabpanel">
         <h3>Semantic models</h3>
@@ -456,13 +462,13 @@ h2.label{margin:0 0 18px;font-weight:400;letter-spacing:.08em}
       </article>
       <article class="lay" id="lay-1" role="tabpanel">
         <h3>Open tables</h3>
-        <div class="lvl hi"><span class="label">In one line</span><p>About 5 PB of history stays open, queryable and affordable on two clouds.</p></div>
+        <div class="lvl hi"><span class="label">In one line</span><p>Petabyte-scale history stays open, queryable and affordable on two clouds.</p></div>
         <div class="lvl"><span class="label">Under the hood</span><div><p>On AWS, EMR and PySpark convert raw events into Apache Iceberg tables. The GCP path runs through BigQuery. Query and compute cost fell 40 to 50% after the Iceberg migration, and S3 lifecycle rules move older data to Standard-IA and Glacier.</p><ul class="tags" style="margin-top:12px"><li>Apache Iceberg</li><li>EMR</li><li>PySpark</li><li>BigQuery</li><li>S3 lifecycle</li></ul></div></div>
       </article>
       <article class="lay" id="lay-0" role="tabpanel">
         <h3>Telemetry</h3>
-        <div class="lvl hi"><span class="label">In one line</span><p>25+ game titles land on one platform, and a new title is configuration, not a new project.</p></div>
-        <div class="lvl"><span class="label">Under the hood</span><div><p>Events land in S3 and GCS. One ingestion framework treats each title as configuration, orchestrated with Airflow. I designed this framework from scratch.</p><ul class="tags" style="margin-top:12px"><li>S3</li><li>GCS</li><li>Airflow</li><li>Ingestion framework</li></ul></div></div>
+        <div class="lvl hi"><span class="label">In one line</span><p>25+ game titles land on one platform, in batch and near real time, and a new title is configuration, not a new project.</p></div>
+        <div class="lvl"><span class="label">Under the hood</span><div><p>Events land in S3 and GCS through batch, streaming and near-real-time pipelines. One ingestion framework treats each title as configuration, orchestrated with Airflow. I designed this framework from scratch.</p><ul class="tags" style="margin-top:12px"><li>S3</li><li>GCS</li><li>Near real time</li><li>Airflow</li><li>Ingestion framework</li></ul></div></div>
       </article>
     </div>
   </div>
@@ -535,34 +541,38 @@ h2.label{margin:0 0 18px;font-weight:400;letter-spacing:.08em}
   <div class="xgrid"><div class="xcard"><h3>Weeks 1 to 4: discovery with numbers</h3><p>Current state, spend and the two or three decisions that matter, tested with the people who run the platform.</p></div><div class="xcard"><h3>Weeks 5 to 8: a roadmap with an owner</h3><p>Target state, investment case and a named client owner for each step.</p></div><div class="xcard"><h3>After that: one measured win first</h3><p>Deliver one result with a number on it before proposing the next phase.</p></div></div>
 </div></section>
 <section id="experience"><div class="wrap">
-  <h2 class="label">Career, 2006 to now · seven industries</h2>
+  <h2 class="label">Career · 15 years at Cognizant, then Electronic Arts</h2>
+  <div class="metrics cog"><div class="metric"><b>15 years</b><span>at Cognizant, from data engineer to Senior Manager</span></div><div class="metric"><b>40+</b><span>Fortune 500 client programs delivered</span></div><div class="metric"><b>4 countries</b><span>India, the UK, the US and Canada</span></div><div class="metric"><b>20+</b><span>engineers in the practice I built and scaled</span></div></div>
   <ul class="inds"><li>Retail</li><li>Travel and hospitality</li><li>Airlines</li><li>Healthcare</li><li>Insurance</li><li>Banking</li><li>Gaming</li></ul>
   <ol class="story">
     <li id="ch1">
-      <span class="when">Cognizant · from 2006</span>
+      <span class="when">Cognizant · from 2006 · data engineer</span>
       <h3>I learned the craft on enterprise warehouses</h3>
       <p>I started as a data engineer on client warehouses, building the pipelines and reports the business ran on.</p>
+      <ul class="pts"><li>Built pipelines in Informatica and warehouses on Oracle for enterprise clients.</li><li>Delivered reporting in Cognos.</li><li>Learned dimensional modeling on live client programs.</li></ul>
       <ul class="tags"><li>Oracle</li><li>Informatica</li><li>Cognos</li><li>Dimensional modeling</li></ul>
       <p class="lesson">Most data problems turned out to be definition problems.</p>
     </li>
     <li id="ch2">
       <span class="when">Cognizant · architect years</span>
-      <h3>Then I moved those estates to the cloud</h3>
-      <p>As an architect I led migrations off Oracle and Informatica onto cloud warehouses such as Redshift, and moved reporting from Cognos to Tableau. These were multi-million-dollar programs delivered with global teams.</p>
+      <h3>Then I led the migrations to the cloud</h3>
+      <p>As an architect I led multi-million-dollar migration programs with global teams across India, the UK, the US and Canada.</p>
+      <ul class="pts"><li>Moved Oracle and Informatica estates onto cloud warehouses such as Redshift.</li><li>Moved reporting from Cognos to Tableau.</li><li>Ran discovery, target-state architecture and roadmaps, with teams of 6+ per engagement.</li><li>Designed a greenfield loyalty platform from a clean sheet.</li></ul>
       <ul class="tags"><li>Redshift</li><li>Tableau</li><li>Cloud migration</li><li>Global delivery</li></ul>
       <p class="lesson">A migration is finished when the old system is switched off, not when the new one goes live.</p>
     </li>
     <li id="ch3">
       <span class="when">Cognizant · Manager 2016, Senior Manager 2021</span>
-      <h3>I stopped building one platform at a time and built a practice</h3>
-      <p>I delivered cloud data platforms for 40+ Fortune 500 client programs in the US and globally, and built and scaled a global analytics engineering practice to 20+ engineers.</p>
-      <ul class="tags"><li>Cloud data platforms</li><li>Analytics engineering</li><li>Practice building</li></ul>
+      <h3>Then I built a practice and grew accounts</h3>
+      <p>I delivered cloud data platforms for 40+ Fortune 500 client programs across retail, travel and hospitality, airlines, healthcare, insurance and banking.</p>
+      <ul class="pts"><li>Built and scaled a global analytics engineering practice to 20+ engineers.</li><li>Shaped proposals, pricing and staffing, including a $1.3M modernization proposal.</li><li>Helped grow one account from $800K to $2M over three years.</li></ul>
+      <ul class="tags"><li>Cloud data platforms</li><li>Analytics engineering</li><li>Practice building</li><li>Account growth</li></ul>
       <p class="lesson">Six industries taught me the same pattern keeps returning under different names.</p>
     </li>
     <li id="ch4" class="now">
       <span class="when">Electronic Arts · 2021 to now</span>
       <h3>Now I own one platform, and put AI on top of it</h3>
-      <p>Joined as Senior Architect in August 2021 and promoted to Technical Director. Lead 10 architects and data engineers, 4 direct reports. Scope expanded in October 2026 to AI enablement for game teams, game analytics and ML. The platform carries 25+ game titles and about 5 PB of data.</p>
+      <p>Joined as Senior Architect in August 2021 and promoted to Technical Director. Lead 10 architects and data engineers, 4 direct reports. Scope expanded in October 2026 to AI enablement for game teams, game analytics and ML. The platform carries 25+ game titles at petabyte scale.</p>
       <ul class="tags"><li>Snowflake</li><li>Apache Iceberg</li><li>dbt</li><li>Semantic models</li><li>MCP</li></ul>
       <p class="lesson">Consulting gave me range. Owning a platform for years gave me depth.</p>
     </li>
